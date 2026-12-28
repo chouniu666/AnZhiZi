@@ -113,6 +113,7 @@ class CommandTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn(reply, QUESTIONS)
             if args == "掷骰":
                 self.assertRegex(reply, "[1-6] 点")
+        self.assertIn("禁言 QQ号 分钟", (await send(self.plugin, Event("")))[0])
 
     async def test_scope_and_persona(self):
         req = SimpleNamespace(system_prompt="原设定")

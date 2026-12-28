@@ -11,7 +11,7 @@ Linux QQ ↔ QQ 接入端 ── OneBot v11 反向 WebSocket ──→ AstrBot�
 
 ## 安装与接线
 
-1. 准备 AstrBot **≥ 4.24.2**，在「机器人」中启用 **OneBot v11**（`aiocqhttp`）。让 `/` 成为可用的命令前缀。在 QQ 接入端的「OneBot 配置」中添加反向 WebSocket 客户端，填入 AstrBot 的实际地址和双方一致的强令牌。例如两个容器在同一个私有网络中、AstrBot 服务名为 `astrbot` 且使用默认端口时，填 `ws://astrbot:6199/ws`。容器内的 `127.0.0.1` 指向自己，不能指代另一个容器。
+1. 准备 AstrBot **≥ 4.24.2**，在「机器人」中启用 **OneBot v11**（`aiocqhttp`）。让 `/` 成为可用的命令前缀，并确认适配器使用 OneBot v11 的数组消息格式（`message` 为 segment array）。在 QQ 接入端的「OneBot 配置」中添加可收发动作的反向 WebSocket 客户端，填入 AstrBot 的实际地址和双方一致的强令牌。例如两个容器在同一个私有网络中、AstrBot 服务名为 `astrbot` 且使用默认端口时，填 `ws://astrbot:6199/ws`。容器内的 `127.0.0.1` 指向自己，不能指代另一个容器。
 2. 将本项目的 `astrbot_plugin_anzhizi/` 整个复制到 **AstrBot 的** `data/plugins/`，使入口位于 `data/plugins/astrbot_plugin_anzhizi/main.py`。同时保留同目录的 `metadata.yaml` 和 `_conf_schema.json`。不要复制整个项目，也不要放到 QQ 接入端的 `/data`。AstrBot 容器通常把数据卷挂在 `/AstrBot/data`，请在对应的宿主机目录操作。
 3. 在 AstrBot 插件页重载并启用「安知子」，必要时重启 AstrBot。先保持默认配置，在测试群发送 `/安知 群况` 和 `/安知 身份`，两次命令间隔超过 2 秒。检查 AstrBot 日志中的适配器连接状态及 QQ 里的实际回复。
 
