@@ -69,7 +69,7 @@ Linux QQ ↔ QQ 接入端 ── OneBot v11 反向 WebSocket ──→ AstrBot�
 
 本目录的 `Dockerfile` **只构建 QQ 接入端**，固定使用上游 2.3.3 的 Linux x64 发行包及 Docker 启动脚本，校验下载摘要。只适用于 Linux amd64；构建需要支持 `ADD --checksum` 的 BuildKit 和网络访问。镜像不含 QQ、AstrBot 或本插件，不提供 VNC，也不会自动设置 OneBot 连接。
 
-1. 在本项目目录运行 `docker build -t anzhizi:local .`。Unraid 使用 `unraid/my-anzhizi.xml` 作为本地用户模板；它引用本机镜像，不是可直接拉取的公共镜像。事先准备名为 `anzhizi` 的自定义 Docker 网络，并将 AstrBot 加入同一网络；已有网络可相应修改模板。
+1. 推荐直接使用公开 GHCR 镜像 `ghcr.io/chouniu666/anzhizi:latest`；Unraid 使用 `unraid/my-anzhizi.xml` 作为用户模板即可自动拉取。若要本地构建，再在本项目目录运行 `docker build -t anzhizi:local .` 并把模板的 Repository 改回本地镜像。事先准备名为 `anzhizi` 的自定义 Docker 网络，并将 AstrBot 加入同一网络；已有网络可相应修改模板。
 2. 自行取得并解包官方 Linux QQ x64，将包含可执行文件 `qq` 的目录**只读**挂载到 `/opt/QQ`，不是挂载 `.deb`。为 `/data` 准备独立、可写、归容器用户 `1000:1000` 所有的持久目录。不要复用其他服务的数据目录；备份须按敏感数据保管。模板保留非特权运行、1 GiB 共享内存和 90 秒停止宽限期。
 3. 启动后在受信任的终端运行 `docker exec -it AnZhiZi neronet-login-qr` 扫码。模板把管理端口映射到宿主机 `127.0.0.1:5099`；异机访问先做 SSH 本地端口转发，再打开 `http://127.0.0.1:5099/`。首次登录按提示修改初始密码（容器内 `/data/bot/webui-initial-password.txt`）。不要公开管理端口、令牌、二维码或数据卷。
 4. `docker inspect --format '{{.State.Health.Status}}' AnZhiZi` 查看容器健康状态。探针只检查容器内 `127.0.0.1:5100/` 是否返回 HTTP 200；等待登录时可能未就绪。即使 `healthy` 也不能证明 AstrBot 连接、插件加载或 QQ 动作权限正常。继续按上面的安装步骤接线并验证。

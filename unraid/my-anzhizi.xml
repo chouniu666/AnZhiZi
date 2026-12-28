@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Container version="2">
   <Name>AnZhiZi</Name>
-  <Repository>anzhizi:local</Repository>
+  <Repository>ghcr.io/chouniu666/anzhizi:latest</Repository>
   <Network>custom:anzhizi</Network>
   <Shell>bash</Shell>
   <Privileged>false</Privileged>
