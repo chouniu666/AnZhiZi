@@ -1,0 +1,50 @@
+{
+  "persona_groups": {
+    "description": "启用安知子人格的群",
+    "type": "list",
+    "hint": "每项填写 机器人QQ号:群号，用英文冒号。仅为这些群已有的模型请求追加固定人格；留空不改变聊天。",
+    "default": []
+  },
+  "managed_groups": {
+    "description": "允许群管的群（限时禁言、解禁；文件删除另需开启）",
+    "type": "list",
+    "hint": "每项填写 机器人QQ号:群号。操作者还须同时是 AstrBot 管理员与该群的管理员或群主。",
+    "default": []
+  },
+  "query_groups": {
+    "description": "允许成员、统计与群文件查询的群",
+    "type": "list",
+    "hint": "每项填写 机器人QQ号:群号，留空全部关闭。命中后本群成员均可查询，结果在本群公开显示；不授予管理权限。",
+    "default": []
+  },
+  "member_query_enabled": {
+    "description": "允许授权群查询成员",
+    "type": "bool",
+    "hint": "/安知 成员 [关键词]：按本群昵称、群名片或 QQ 号筛选，显示群名片或昵称及 QQ 号。",
+    "default": true
+  },
+  "group_stats_enabled": {
+    "description": "允许授权群查询成员统计",
+    "type": "bool",
+    "hint": "/安知 统计：根据本次读取的群成员名单去重，统计各身份人数，不读取聊天记录。",
+    "default": true
+  },
+  "group_files_enabled": {
+    "description": "允许授权群查询群文件根目录",
+    "type": "bool",
+    "hint": "/安知 文件 [关键词]：只列出根目录的文件名、可识别的文件 ID 和文件夹名称，不下载文件。",
+    "default": true
+  },
+  "group_files_manage_enabled": {
+    "description": "允许删除根目录文件（不可恢复，默认关闭）",
+    "type": "bool",
+    "hint": "独立于查询开关。仅限群管名单内的群，同时为 AstrBot 管理员与本群群主或管理员者发送单条纯文字 /安知 文件删 文件ID 确认。仅删除根目录唯一匹配的文件。",
+    "default": false
+  },
+  "query_limit": {
+    "description": "成员和文件查询每次最多显示的条数",
+    "type": "int",
+    "hint": "有效范围 1–20。统计使用完整返回名单，不受此限制。",
+    "default": 20
+  }
+}

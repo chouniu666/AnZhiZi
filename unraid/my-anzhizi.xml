@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Container version="2">
+  <Name>AnZhiZi</Name>
+  <Repository>anzhizi:local</Repository>
+  <Network>custom:anzhizi</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Overview>安知子 · AnZhiZi（非官方，非商业）基于上游 QQ 接入端。上游项目：https://github.com/RinkaSK/NeroNet。需自备 Linux QQ 目录。管理页仅绑定宿主机回环地址，经本地端口转发访问。</Overview>
+  <Category>Network:Other</Category>
+  <WebUI>http://127.0.0.1:5099/</WebUI>
+  <ExtraParams>--init --cap-drop=ALL --security-opt=no-new-privileges --shm-size=1g --stop-timeout=90 --log-opt max-size=5m --log-opt max-file=2 -p 127.0.0.1:5099:5099/tcp</ExtraParams>
+  <Config Name="安知子独立数据" Target="/data" Default="/mnt/user/appdata/anzhizi/data" Mode="rw" Description="全新目录，需归 UID 1000 所有；不要复用其他服务的目录。" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/anzhizi/data</Config>
+  <Config Name="官方 Linux QQ 目录" Target="/opt/QQ" Default="/mnt/user/appdata/anzhizi/client/opt/QQ" Mode="ro" Description="已解包、包含可执行文件 qq 的目录，不是 deb 文件。" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/anzhizi/client/opt/QQ</Config>
+  <Config Name="时区" Target="TZ" Default="Asia/Shanghai" Mode="" Description="容器时区" Type="Variable" Display="always" Required="true" Mask="false">Asia/Shanghai</Config>
+</Container>

@@ -1,0 +1,12 @@
+name: astrbot_plugin_anzhizi
+display_name: 安知子 · AnZhiZi
+author: AnZhiZi
+version: "0.2.0"
+desc: 非官方、非商业的 QQ 群助手：群内按需查询、成员检索、群统计、群文件查看与受控删除、问道、掷骰及可选的限时禁言。复用 AstrBot 的 OneBot 连接与模型，无额外服务或后台任务。上游 QQ 接入端：https://github.com/RinkaSK/NeroNet
+astrbot_version: ">=4.24.2"
+support_platforms:
+  - aiocqhttp
+tags:
+  - 群管理
+  - 群信息
+  - OneBot
