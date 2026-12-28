@@ -74,6 +74,16 @@ Linux QQ ↔ QQ 接入端 ── OneBot v11 反向 WebSocket ──→ AstrBot�
 3. 启动后在受信任的终端运行 `docker exec -it AnZhiZi neronet-login-qr` 扫码。模板把管理端口映射到宿主机 `127.0.0.1:5099`；异机访问先做 SSH 本地端口转发，再打开 `http://127.0.0.1:5099/`。首次登录按提示修改初始密码（容器内 `/data/bot/webui-initial-password.txt`）。不要公开管理端口、令牌、二维码或数据卷。
 4. `docker inspect --format '{{.State.Health.Status}}' AnZhiZi` 查看容器健康状态。探针只检查容器内 `127.0.0.1:5100/` 是否返回 HTTP 200；等待登录时可能未就绪。即使 `healthy` 也不能证明 AstrBot 连接、插件加载或 QQ 动作权限正常。继续按上面的安装步骤接线并验证。
 
+### 远程 GHCR 镜像
+
+推送到 `main` 或 `v*` 标签时，GitHub Actions 会构建并推送 `linux/amd64` 镜像到 `ghcr.io/chouniu666/anzhizi`，并更新 `latest` 标签。Unraid 无需本地构建，`docker run` 的镜像名可直接写成：
+
+```text
+ghcr.io/chouniu666/anzhizi:latest
+```
+
+镜像仍不包含 QQ；`/opt/QQ` 必须只读挂载宿主机上用户自行取得并解包的官方 Linux QQ 目录。
+
 ## 验证清单
 
 从本项目目录使用 Python 3.11+ 运行离线检查，无需登录 QQ 或安装 AstrBot：
