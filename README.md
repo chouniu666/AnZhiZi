@@ -84,6 +84,21 @@ ghcr.io/chouniu666/anzhizi:latest
 
 镜像仍不包含 QQ；`/opt/QQ` 必须只读挂载宿主机上用户自行取得并解包的官方 Linux QQ 目录。
 
+### 私有开发镜像（内置官方 QQ）
+
+如果只在自己控制的 Unraid 或开发环境使用，可以用 `Dockerfile.private` 构建 `anzhizi-private:latest`。QQ 目录通过 BuildKit 命名构建上下文传入，不会写入 Git 项目，也不会被公开 Actions 构建。目录根部必须直接包含可执行文件 `qq`：
+
+```sh
+docker build \
+  --pull \
+  --build-context qq='/mnt/user/appdata/anzhizi/client/opt/QQ' \
+  --file Dockerfile.private \
+  --tag anzhizi-private:latest \
+  .
+```
+
+私有镜像已经内置 QQ，运行时删除公开镜像命令中的 `/opt/QQ` 只读挂载，并将镜像改为 `anzhizi-private:latest`。不要把该镜像推送到公开 GHCR；如果需要远程拉取，请使用你自己控制的私有镜像仓库并按其权限登录。
+
 ## 验证清单
 
 从本项目目录使用 Python 3.11+ 运行离线检查，无需登录 QQ 或安装 AstrBot：

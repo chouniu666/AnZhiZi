@@ -1,0 +1,14 @@
+# syntax=docker/dockerfile:1.7
+# Private development image only. The QQ build context is supplied locally:
+#   docker build --build-context qq=/path/to/QQ -f Dockerfile.private -t anzhizi-private:latest .
+# Do not push this image or the QQ build context to the public registry.
+
+ARG BASE_IMAGE=ghcr.io/chouniu666/anzhizi:latest
+FROM ${BASE_IMAGE}
+
+# `qq` is a named BuildKit context containing an already-unpacked official
+# Linux QQ directory whose root contains the executable `qq`.
+COPY --from=qq --chown=1000:1000 . /opt/QQ/
+
+USER 1000:1000
+RUN test -x /opt/QQ/qq

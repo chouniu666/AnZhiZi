@@ -1,5 +1,6 @@
 **
 !Dockerfile
+!Dockerfile.private
 !runtime/
 !runtime/slim.sed
 !runtime/ready.sh
