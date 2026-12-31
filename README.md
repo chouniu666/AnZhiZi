@@ -11,7 +11,7 @@ Linux QQ ↔ QQ 接入端 ── OneBot v11 反向 WebSocket ──→ AstrBot�
 
 ## 安装与接线
 
-1. 准备 AstrBot **≥ 4.24.2**，在「机器人」中启用 **OneBot v11**（`aiocqhttp`）。让 `/` 成为可用的命令前缀，并确认适配器使用 OneBot v11 的数组消息格式（`message` 为 segment array）。在 QQ 接入端的「OneBot 配置」中添加可收发动作的反向 WebSocket 客户端，填入 AstrBot 的实际地址和双方一致的强令牌。例如两个容器在同一个私有网络中、AstrBot 服务名为 `astrbot` 且使用默认端口时，填 `ws://astrbot:6199/ws`。容器内的 `127.0.0.1` 指向自己，不能指代另一个容器。
+1. 准备 AstrBot **≥ 4.24.2**，在「机器人」中启用 **OneBot v11**（`aiocqhttp`）。让 `/` 成为可用的命令前缀，并确认适配器使用 OneBot v11 的数组消息格式（`message` 为 segment array）。在 QQ 接入端的「OneBot 配置」中添加可收发动作的反向 WebSocket 客户端，填入 AstrBot 的实际地址和双方一致的强令牌。例如两个容器在同一个网络中、AstrBot 服务名为 `astrbot` 且使用默认端口时，填 `ws://astrbot:6199/ws`。容器内的 `127.0.0.1` 指向自己，不能指代另一个容器。
 2. 将本项目的 `astrbot_plugin_anzhizi/` 整个复制到 **AstrBot 的** `data/plugins/`，使入口位于 `data/plugins/astrbot_plugin_anzhizi/main.py`。同时保留同目录的 `metadata.yaml` 和 `_conf_schema.json`。不要复制整个项目，也不要放到 QQ 接入端的 `/data`。AstrBot 容器通常把数据卷挂在 `/AstrBot/data`，请在对应的宿主机目录操作。
 3. 在 AstrBot 插件页重载并启用「安知子」，必要时重启 AstrBot。先保持默认配置，在测试群发送 `/安知 群况` 和 `/安知 身份`，两次命令间隔超过 2 秒。检查 AstrBot 日志中的适配器连接状态及 QQ 里的实际回复。
 
@@ -84,7 +84,7 @@ ghcr.io/chouniu666/anzhizi:latest
 
 镜像仍不包含 QQ；`/opt/QQ` 必须只读挂载宿主机上用户自行取得并解包的官方 Linux QQ 目录。
 
-### 私有开发镜像（内置官方 QQ）
+### 开发镜像（内置官方 QQ）
 
 如果只在自己控制的 Unraid 或开发环境使用，可以用 `Dockerfile.private` 构建 `anzhizi-private:latest`。QQ 目录通过 BuildKit 命名构建上下文传入，不会写入 Git 项目，也不会被公开 Actions 构建。目录根部必须直接包含可执行文件 `qq`：
 
@@ -97,7 +97,7 @@ docker build \
   .
 ```
 
-私有镜像已经内置 QQ，运行时删除公开镜像命令中的 `/opt/QQ` 只读挂载，并将镜像改为 `anzhizi-private:latest`。不要把该镜像推送到公开 GHCR；如果需要远程拉取，请使用你自己控制的私有镜像仓库并按其权限登录。
+镜像已经内置 QQ，运行时删除公开镜像命令中的 `/opt/QQ` 只读挂载，并将镜像改为 `anzhizi-private:latest`。不要把该镜像推送到公开 GHCR；如果需要远程拉取，请使用你自己控制的镜像仓库并按其权限登录。
 
 ## 验证清单
 
